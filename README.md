@@ -8,7 +8,17 @@ OpenSkyDive Mobile is an independent, open-source Android voice agent inspired b
 
 [![OpenSkyDive Mobile for Android, playing a sunset over the Xiang River](docs/media/cover.png)](docs/media/river.mp4)
 
-## Try the voice controls
+## Android voice commands
+
+| Try this in Mandarin | What happens | Setup |
+| --- | --- | --- |
+| 打开播放器 · Open the player | Pick a local file and set a pause timer. | No gateway |
+| 打开微信 · Open WeChat | Launch WeChat and take over. | App installed |
+| 确认执行 · Confirm | Approve the pending action after reviewing it. | Active guided task |
+
+[Voice commands and troubleshooting](docs/android-voice-commands.md) · [Tested devices and apps](tests/scope.csv)
+
+### Search inside an app
 
 After [pairing](docs/guide.md), try **打开B站搜索唐朝** (“Open Bilibili and search for the Tang dynasty”). On a supported screen, listen for the proposed search term. Tap **说话** and say **确认执行** to approve it. The interface and spoken commands are in Chinese.
 

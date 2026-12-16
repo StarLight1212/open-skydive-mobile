@@ -8,7 +8,17 @@ OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源 Android 智能体
 
 [![OpenSkyDive Mobile · Android 0.5，手机上的本地播放器正在播放湘江日落](docs/media/cover.png)](docs/media/river.mp4)
 
-## 试试语音搜索
+## 安卓语音指令速查
+
+| 说什么 | 手机如何响应 | 使用条件 |
+| --- | --- | --- |
+| 打开播放器 | 打开文件选择器，选好音乐后可设置定时暂停。 | 无需网关 |
+| 打开微信 | 启动微信，由你继续操作。 | 已安装微信 |
+| 确认执行 | 确认当前等待核对的动作。 | 引导任务进行中 |
+
+[安装和语音设置](docs/guide.md) · [语音指令与排错（英文）](docs/android-voice-commands.md) · [应用测试记录](tests/scope.csv)
+
+### 在应用里搜索
 
 [配对网关](docs/guide.md)后，试着说 **“打开B站搜索唐朝”**。如果助手识别到搜索框，它会读出准备填入的关键词。点「说话」，说“确认执行”。想改成“唐朝的长安城”，可以直接补上一句。
 
