@@ -1,68 +1,61 @@
-[![OpenSkyDive Mobile · Android 0.5，手机上的本地播放器正在播放湘江日落](docs/media/cover.png)](docs/media/river.mp4)
+# Open Skydive for Android · OpenSkyDive Mobile
 
-<p align="center"><strong>中文</strong>　·　<a href="README.en.md">English</a>　　｜　　<a href="docs/guide.md">安装与配对</a>　·　<a href="docs/development.md">开发指南</a>　·　<a href="docs/verification.md">测试记录</a></p>
+**Tell your phone what to open. Hear the next step. Change your mind mid-task.**
 
-# OpenSkyDive Mobile
+OpenSkyDive Mobile is an independent, open-source Android voice agent inspired by OpenAI Skydive. Launch apps, review suggested taps and stop a task by voice.
 
-**“打开B站，搜一下唐朝。”**
+[简体中文](README.zh-CN.md) · **English**　 · 　[Quick start](https://starlight1212.github.io/open-skydive-mobile/) · [Access APK](dist/OpenSkyDive-Access.apk?raw=true)　 · 　[Research APK](dist/OpenSkyDive-Research.apk?raw=true)　 · 　[MIT](LICENSE)
 
-OpenSkyDive 打开应用，找到搜索框，读出准备填入的关键词。听对了，点一下“说话”，告诉它“确认执行”。想换成“唐朝的长安城”，补上一句就好。
+[![OpenSkyDive Mobile for Android, playing a sunset over the Xiang River](docs/media/cover.png)](docs/media/river.mp4)
 
-OpenSkyDive 是一款开源 Android 助手。你可以用语音或文字交代任务，在熟悉的应用里继续操作。“说话”“执行”和“停止”都在同一条悬浮栏上。换了页面，你依然知道去哪里叫停。
+## Try the voice controls
 
-## 长沙的一天
+After [pairing](docs/guide.md), try **打开B站搜索唐朝** (“Open Bilibili and search for the Tang dynasty”). On a supported screen, listen for the proposed search term. Tap **说话** and say **确认执行** to approve it. The interface and spoken commands are in Chinese.
 
-从一段湘江日落开始。沿着江边走一走，晚上回到住处，给自己留一首歌的时间。
+## A day in Changsha
 
 <p align="center">
-<a href="docs/media/river.mp4"><img src="docs/media/river.webp" width="32%" alt="听见夜色。Android 本地播放器中的湘江从落日余晖切换到橘子洲航拍。"></a>
-<a href="docs/media/changsha.mp4"><img src="docs/media/changsha.webp" width="32%" alt="长沙，慢慢走。旅行概念片，比较住处，分清床位和单间，挑一条少走路的路线。"></a>
-<a href="docs/media/night.mp4"><img src="docs/media/night.webp" width="32%" alt="晚风入耳。音乐定时概念片，选好一首曲子，倒计时结束后暂停。"></a>
+<a href="docs/media/river.mp4"><img src="docs/media/river.webp" width="32%" alt="Local playback of the Xiang River at sunset and an aerial view of Orange Isle."></a>
+<a href="docs/media/changsha.mp4"><img src="docs/media/changsha.webp" width="32%" alt="Travel concept showing a hostel bed, a private room and a short walking route."></a>
+<a href="docs/media/night.mp4"><img src="docs/media/night.webp" width="32%" alt="Sleep timer concept showing music pausing at the end of a countdown."></a>
 </p>
 
-<p align="center"><a href="docs/media/river.mp4">▶ 听见夜色</a>　　　　 <a href="docs/media/changsha.mp4">▶ 长沙，慢慢走</a>　　　　 <a href="docs/media/night.mp4">▶ 晚风入耳</a></p>
+Each film runs for 12 seconds. [River light](docs/media/river.mp4) combines concept footage with an Android recording of the system file picker and local player. [The slow route](docs/media/changsha.mp4) and [One last song](docs/media/night.mp4) explore travel planning and a sleep timer through interface concepts.
 
-每支短片 12 秒，点画面看配乐原片。《听见夜色》穿插了 Android 系统选片和本地播放实录。后两支是旅行与音乐的交互概念片。[图文版演示](docs/films.md)
+## Try it on Android 11+
 
-## 先试一件小事
+Choose an experimental build of version 0.5. [Access](dist/OpenSkyDive-Access.apk?raw=true) has larger touch targets. [Research](dist/OpenSkyDive-Research.apk?raw=true) adds per-step timing, model usage and system events you can export as JSONL. [Verify your download](dist/SHA256SUMS).
 
-在 Android 11 或更高版本的设备上，选一个 0.5 测试版安装。
+Tap **播放本地文件**, choose a track and select **10 分钟** to pause after ten minutes. This works offline. The file stays on your phone. You can also launch a supported app by name or pass a title to your calendar and choose when to save the event.
 
-| 版本 | 怎么选 |
-| --- | --- |
-| [**下载 Access**](dist/OpenSkyDive-Access.apk?raw=true) | 用更大的触控区打开应用、播放文件、填写日程。 |
-| [**下载 Research**](dist/OpenSkyDive-Research.apk?raw=true) | 逐步查看请求耗时、模型用量和系统响应，导出 JSONL 做对照实验。 |
+## How it works
 
-装好后，点 **播放本地文件**，选一段喜欢的音乐，设为 **10 分钟** 后暂停。整个过程可以离线完成，文件留在手机上。
+**What runs offline?** The Android file picker, media player, app shortcuts and calendar handoff work without a model. Speech recognition depends on the installed service. Guided tasks use a paired gateway.
 
-也可以输入“打开微信”，或写下“周六陪外婆去看展”，点 **用输入内容建日程**，在系统日历里选好时间，保存。
+**Is this OpenAI Skydive for Android?** This independent MIT-licensed project uses Android accessibility APIs. It has no affiliation with OpenAI or the desktop projects that share the Open Skydive name.
 
-要试开头那句语音搜索，请先[配对本机网关并启用无障碍服务](docs/guide.md)。可用的语音服务和页面控件取决于设备与应用版本。
+**What does the agent see?** [Pilot.java](android/src/org/opensky/Pilot.java) reads visible controls in supported apps. The [gateway](gateway/server.mjs) receives task text and control labels. Screenshots are optional. Tap **说话** and say **停止** to stop.
 
-## 接下来想做的两件事
+**How can I study a run?** Export a single Research session as JSONL and run `node tests/report.mjs run.jsonl`. Compare median and p95 request times, token use and rejected actions. Check the final screen separately. See [device coverage](tests/scope.csv) and [test results](docs/results.txt).
 
-### 一个人指挥多个智能体
+## Where we want to take it
 
-“周六带外婆去看展，少走路，午饭就在附近吃。”
+**One person directing several agents.** Ask for a Saturday at a museum with your grandmother. One agent checks entry times, another looks for a step-free route and a third finds lunch nearby. If the station lift is out of order, you should hear about it before choosing a time. Moving the outing to Sunday should take a single sentence.
 
-我们想让几个智能体分头去查。一个看展馆的预约时段，一个查地铁口到大门有多远，另一个找附近有电梯的餐馆。碰上闭馆或电梯检修，它们先把冲突找出来。你可以只改一句“那就周日去”，再听一遍调整后的安排。
+**Access across the web and PC apps.** For someone with low vision or limited hand movement, a tiny date picker can stand between finding an exhibition and booking a visit. We want people to be able to hear the available times, choose a slot by voice and have the details read back before they submit.
 
-### 让残障人士更独立地使用互联网和电脑
+## Run the gateway
 
-在手机上找到了展览，到了电脑前，还得在一张很长的网页里找到预约入口。对看不清小字、或很难精确移动鼠标的人来说，这一步可能就要花上好几分钟。
-
-我们希望把手机上的语音交互带到网页和 PC 软件里，让残障人士能独立完成更多日常小事。说“读一下可选的场次”，听完再说“选下午两点”。填到最后，让电脑把日期、人数和地点读回来。什么时候提交，自己决定。
-
-## 从源码运行
-
-本地播放、应用启动和日历入口可直接在手机上使用。要运行任务网关，准备 Node.js 22+ 和已登录的 Codex CLI，在仓库根目录执行以下命令。
+For guided actions, use Node.js 22+ and a signed-in Codex CLI. Clone the project and start the server.
 
 ```sh
+git clone https://github.com/StarLight1212/open-skydive-mobile.git
+cd open-skydive-mobile
 node tools/catalog.mjs --check
 node --test tests/check.mjs
 node gateway/server.mjs
 ```
 
-终端会显示本次配对码。请在手机的「连接与隐私」里填写。配对后，任务指令和允许读取的页面文字会发往网关及推理服务。全屏截图需另行开启。
+On a test device connected by USB, run `adb reverse tcp:8787 tcp:8787` and enter `http://127.0.0.1:8787` and the terminal pairing code under **连接与隐私**. Use `http://10.0.2.2:8787` on the official emulator. Enable the Android accessibility service for one edition. Guided tasks share your instructions and supported screen text with the gateway and inference service. Full-screen capture is opt-in. Speech recognition depends on your device.
 
-[安装、构建与隐私设置](docs/guide.md) · [适配应用与推理后端](docs/development.md) · [测试记录](docs/verification.md) · [APK 校验值](dist/SHA256SUMS) · [MIT 许可证](LICENSE)
+[Build and test](docs/guide.md) · [Verification notes](docs/verification.md) · [MIT license](LICENSE)
