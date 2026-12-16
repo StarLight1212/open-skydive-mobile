@@ -1,0 +1,13 @@
+app,package,scenario,installed,login,control,verified_outcome,notes
+哔哩哔哩,tv.danmaku.bili,搜索并播放用户核对的视频,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,本轮官方安装包入口返回403
+网易云音乐,com.netease.cloudmusic,播放一首指定歌曲并暂停,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,本轮官方安装包入口返回403
+淘宝,com.taobao.taobao,搜索布艺沙发核对尺寸及追评,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,未取得可验证且适配此模拟器的安装包
+京东,com.jingdong.app.mall,核对同款商品的到手价安装费,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,本轮官方安装包入口返回403
+拼多多,com.xunmeng.pinduoduo,核对同规格普通购买价格,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,未取得可验证且适配此模拟器的安装包
+美团,com.sankuai.meituan,检查已选位置的配送时间与总价,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,官方分发的32位包与64位AVD不兼容
+淘宝闪购,me.ele,验证本机应用入口及同品价格,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,未取得可验证且适配此模拟器的安装包
+携程,ctrip.android.view,对照指定日期酒店报价,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,未取得可验证且适配此模拟器的安装包
+小红书,com.xingin.xhs,选择两篇长沙游记提取日期来源,NO,NOT_ATTEMPTED,DEMO,UNVERIFIED,未取得可验证且适配此模拟器的安装包
+抖音,com.ss.android.ugc.aweme.mobile,找到指定主题的短视频,YES,NOT_ATTEMPTED,LAUNCH_ONLY,PRIVACY_SCREEN,32.2.6 官网分发版，未选择同意
+微信,com.tencent.mm,打开后交还用户,YES,NOT_ATTEMPTED,LAUNCH_ONLY,WELCOME_VERIFIED,8.0.81 仅启动欢迎页
+支付宝,com.eg.android.AlipayGphone,打开后交还用户,YES,NOT_ATTEMPTED,LAUNCH_ONLY,LOGIN_SCREEN,12.12.66.8000，未登录

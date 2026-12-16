@@ -1,0 +1,12 @@
+{
+  "name": "opensky-mobile",
+  "private": true,
+  "version": "0.5.0",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node gateway/server.mjs",
+    "test": "node tools/catalog.mjs --check && node --test tests/check.mjs",
+    "android": "bash android/build.sh",
+    "verify": "python3 tests/verify-package.py"
+  }
+}

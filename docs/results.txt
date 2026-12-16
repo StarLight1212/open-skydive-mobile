@@ -1,0 +1,30 @@
+✔ only visible targets (1.231ms)
+✔ private applications are excluded (0.288042ms)
+✔ no device commands in companion (0.062041ms)
+✔ no arbitrary package or tool (0.068583ms)
+✔ malformed images and oversized prompts fail (0.397292ms)
+✔ synthetic transport fixture checks Terra contract and usage accounting (2.760541ms)
+✔ loopback HTTP rejects missing auth and key, enforces cap (34.610875ms)
+✔ report does not infer success from model or action (0.207375ms)
+✔ independent checks must agree, and both calls count (0.124208ms)
+✔ no double cost on questions (0.08525ms)
+✔ only public OS utilities permitted in addition to configured apps (0.069541ms)
+✔ duplicate package aliases and private app escalation are rejected (0.228584ms)
+✔ provider extension passes through authentication and device target validation (7.598458ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.59225
+UI fixture OK 320 Access
+UI fixture OK 320 Research
+UI fixture OK 320 Companion
+UI fixture OK 390 Access
+UI fixture OK 390 Research
+UI fixture OK 390 Companion
+UI fixture OK 430 Access
+UI fixture OK 430 Research
+UI fixture OK 430 Companion

@@ -1,0 +1,12 @@
+.env*
+*.jks
+*.p12
+*.keystore
+node_modules/
+__pycache__/
+.DS_Store
+*.mp4
+*.wav
+*.idsig
+
+!docs/media/*.mp4

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src data: file:; connect-src 'self' https: http://127.0.0.1:8787; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>OpenSkyDive</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><button class="round" id="menu" aria-label="连接与设置" data-icon="settings"></button>
+<div><b>OpenSkyDive</b><span id="variant">COMPANION</span></div>
+<button class="round" id="clear" aria-label="新任务" data-icon="edit"></button></header>
+<main>
+<section class="intro">
+<div id="signal" aria-hidden="true"></div>
+<h1 id="title">今天想做什么？</h1>
+<button id="hint" aria-label="查看连接设置">随身问答</button>
+</section>
+<div id="status" role="status" aria-live="polite" hidden></div>
+<div class="composer">
+<textarea id="goal" aria-label="任务或补充指令" rows="2" maxlength="1600" placeholder="输入指令，或用语音描述…"></textarea>
+<nav><button class="round" id="plus" aria-label="全部场景和应用" data-icon="plus"></button><button id="model">Terra <span>Medium</span></button>
+<button id="voice" class="round" aria-label="语音输入" data-icon="mic"></button>
+<button id="run" class="round primary" aria-label="开始任务" data-icon="up"></button></nav>
+</div>
+<button id="stop" hidden>停止任务</button>
+<div id="tools" hidden><button id="localFile">播放本地文件</button><button id="newEvent">用输入内容建日程</button></div>
+<section id="lab" hidden>
+<div class="line"><h2>运行记录</h2><button id="share">导出 JSONL</button></div>
+<div id="stats"></div><details><summary>查看本次事件</summary><ol id="events"></ol><pre id="trace" hidden></pre></details>
+</section>
+<section class="scene" id="scene"><div class="line"><h2>试试这些任务</h2><button id="more">全部场景</button></div>
+<div id="cases"></div></section>
+<section hidden id="launch"><div class="line"><h2>本机应用</h2><button id="showapps">全部应用</button></div>
+<div class="grid" id="apps"></div><p id="empty" class="sub" hidden>尚未检测到支持的应用。</p></section>
+<details id="pair"><summary>连接与隐私</summary>
+<div id="checks" hidden></div>
+<button id="settings" class="secondary" hidden>打开无障碍设置</button>
+<label>本机网关<input id="url" type="url" spellcheck="false" autocomplete="off"></label>
+<label>一次会话配对码<input id="key" type="password" autocomplete="off" maxlength="128" placeholder="填写终端配对码，勿填 API Key"></label>
+<label class="check"><input type="checkbox" id="consent"><span id="notice">同意把本次提问及附图发送给配对网关和模型。</span></label>
+<label id="localAudio" class="check" hidden><input type="checkbox" id="asr">用本机网关识别中文。仅在点击麦克风后将最长 12 秒录音发给已配对的 Mac，不发送给语言模型。</label>
+<label id="screens" hidden class="check"><input type="checkbox" id="images">附加全屏截图，可能包含通知和隐私。仅限测试设备。</label>
+<label id="verify" hidden class="check"><input type="checkbox" id="dual">独立复核点击、输入与返回。每个操作额外消耗一次模型调用。</label>
+<label id="pic">附加一张图片<input type="file" id="file" accept="image/png,image/jpeg"></label>
+<p>“打开B站搜索唐朝”可在单次决策模式优先使用本地控件。仅使用可信网关。默认调用本机 Codex 及已启用的 hooks。语音服务可能联网。请勿提交私人消息、密码或账户信息。</p>
+<button id="save" class="primary">返回任务</button>
+</details>
+<details><summary>使用说明</summary><p id="help">选择场景后可自行修改。此端仅限问答和图片讲解，无设备控制权。</p><p>任务停止后无法撤回已提交的动作。交易及身份验证请本人操作。</p></details>
+</main>
+<script src="catalog.js"></script><script src="app.js"></script></body></html>

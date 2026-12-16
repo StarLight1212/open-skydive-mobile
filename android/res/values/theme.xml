@@ -1,0 +1,7 @@
+<resources>
+<string name="why">仅在你发起任务后读取指定应用的可见控件并执行操作。会把任务、控件文字和可选截图发给配对的模型服务。请勿在私人页面使用，随时点停止。</string>
+<style name="ThemeSky" parent="@android:style/Theme.Material.Light.NoActionBar">
+ <item name="android:windowBackground">#FFFFFF</item><item name="android:fontFamily">sans</item>
+ <item name="android:statusBarColor">#FFFFFF</item><item name="android:windowLightStatusBar">true</item>
+</style>
+</resources>
