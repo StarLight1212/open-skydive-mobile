@@ -1,8 +1,26 @@
-# Open Skydive for Android · OpenSkyDive Mobile
+# OpenSkyDive Mobile · Voice access across Android and the web
 
-**Tell your phone what to open. Hear the next step. Change your mind mid-task.**
+**“Read the available times.” → “Choose 2 PM.” → “Read it back.” You decide whether to submit.**
 
-OpenSkyDive Mobile is an independent, open-source Android voice agent inspired by OpenAI Skydive. Launch apps, review suggested taps and stop a task by voice.
+**0.6.0 Beta 1 · 中文语音预约与无障碍出行** · [简体中文](README.zh-CN.md) · [Download offline practice](dist/Practice.html?raw=true) · [Android Access](dist/OpenSkyDive-Access.apk?raw=true) · [Setup guide (中文)](docs/accessible-assistant.md)
+
+OpenSkyDive is an independent, open-source assistant for blind and low-vision users. Use Mandarin on your phone or a keyboard on your computer. The new workflows do not require Android’s accessibility control service.
+
+## What changed in 0.6
+
+- **The page changed? Listen again.** The Chrome/Edge extension reads supported time slots and skips sold-out options. It won’t guess between two 2 PM slots or reuse a stale list. It reads back date, party size, venue and time. The assistant never presses Submit, but some sites save immediately on selection.
+- **Change one detail, keep the rest.** Say “周六带外婆去看展，少走路，午饭就在附近吃。” Enter the venue and confirm the date. Three agents search for opening and booking information, step-free routes and nearby lunch. Say “那就周日去” to rerun all three with the same constraints. Conflicts and unknowns come first.
+- **Different tasks, different data paths.** Booking commands and readbacks pass through the paired local gateway without a language model. Outing searches require explicit consent and three online model calls per round. System dictation may use the network.
+
+### Try a booking without an account
+
+Save [Practice.html](dist/Practice.html?raw=true) and open it in a browser. Choose **读场次 → 选下午两点 → 核对**. Then read the slots again, change the party size and try to select. The assistant should ask you to reread. This fictional form works offline without an extension or API key.
+
+For real pages, run `node tools/extension.mjs` and load `dist/ListenWeb` as an unpacked extension. Supports labeled native radio buttons and select menus, not every booking site. [Desktop focus readers](docs/accessible-assistant.md) are experimental. The APKs use a new test key and may not install over previous builds.
+
+## Android app and demos
+
+OpenSkyDive Mobile is an independent open-source project inspired by OpenAI Skydive.
 
 [简体中文](README.zh-CN.md) · **English**　 · 　[Quick start](https://starlight1212.github.io/open-skydive-mobile/) · [Access APK](dist/OpenSkyDive-Access.apk?raw=true)　 · 　[Research APK](dist/OpenSkyDive-Research.apk?raw=true)　 · 　[MIT](LICENSE)
 
@@ -34,7 +52,7 @@ Each film runs for 12 seconds. [River light](docs/media/river.mp4) combines conc
 
 ## Try it on Android 11+
 
-Choose an experimental build of version 0.5. [Access](dist/OpenSkyDive-Access.apk?raw=true) has larger touch targets. [Research](dist/OpenSkyDive-Research.apk?raw=true) adds per-step timing, model usage and system events you can export as JSONL. [Verify your download](dist/SHA256SUMS).
+Choose an experimental build of version 0.6.0 Beta 1. [Access](dist/OpenSkyDive-Access.apk?raw=true) has larger touch targets. [Research](dist/OpenSkyDive-Research.apk?raw=true) adds per-step timing, model usage and system events you can export as JSONL. [Verify your download](dist/SHA256SUMS).
 
 Tap **播放本地文件**, choose a track and select **10 分钟** to pause after ten minutes. This works offline. The file stays on your phone. You can also launch a supported app by name or pass a title to your calendar and choose when to save the event.
 
@@ -62,7 +80,8 @@ For guided actions, use Node.js 22+ and a signed-in Codex CLI. Clone the project
 git clone https://github.com/StarLight1212/open-skydive-mobile.git
 cd open-skydive-mobile
 node tools/catalog.mjs --check
-node --test tests/check.mjs
+node --test tests/check.mjs tests/assist.mjs
+node tools/extension.mjs
 node gateway/server.mjs
 ```
 

@@ -12,12 +12,32 @@
 <h1 id="title">今天想做什么？</h1>
 <button id="hint" aria-label="查看连接设置">随身问答</button>
 </section>
+<div class="modes" role="group" aria-label="选择任务类型">
+<button aria-pressed="true" id="daily">日常</button><button aria-pressed="false" id="outing">少走路出行</button><button aria-pressed="false" id="desk">电脑预约</button>
+</div>
+<section id="assist" hidden>
+<div id="tripFields" hidden>
+<label>城市和场馆<input id="place" maxlength="100" autocomplete="off" placeholder="例如：长沙 湖南博物院"></label>
+<label>出行日期（北京时间）<input id="date" type="date"></label>
+<p id="memory"></p>
+<label class="check"><input type="checkbox" id="researchOK">同意将地点、日期和出行要求交给网关与模型联网查询，每轮三次调用。请勿填写个人资料。</label>
+</div>
+<div id="deskFields" hidden>
+<p>在电脑目标网页打开扩展并连接。指令和回读只经过配对网关，不发给模型。选择可能触发网站联动，请只在可信页面使用。</p>
+<div class="assistActions"><button id="findEntry">找预约入口</button><button id="readSlots">读可选场次</button><button id="review">核对预约</button></div>
+</div>
+<label class="check"><input type="checkbox" id="autoRead">收到结果后自动朗读（使用读屏时可关闭）</label>
+</section>
 <div id="status" role="status" aria-live="polite" hidden></div>
 <div class="composer">
 <textarea id="goal" aria-label="任务或补充指令" rows="2" maxlength="1600" placeholder="输入指令，或用语音描述…"></textarea>
 <nav><button class="round" id="plus" aria-label="全部场景和应用" data-icon="plus"></button><button id="model">Terra <span>Medium</span></button>
 <button id="voice" class="round" aria-label="语音输入" data-icon="mic"></button>
 <button id="run" class="round primary" aria-label="开始任务" data-icon="up"></button></nav>
+</div>
+<div id="assistResult" hidden>
+<div class="assistActions"><button id="replay">朗读结果</button><button id="quiet">停止朗读</button></div>
+<p id="brief" role="status" aria-live="polite" aria-atomic="true"></p><div id="reports"></div>
 </div>
 <button id="stop" hidden>停止任务</button>
 <div id="tools" hidden><button id="localFile">播放本地文件</button><button id="newEvent">用输入内容建日程</button></div>
@@ -44,4 +64,4 @@
 </details>
 <details><summary>使用说明</summary><p id="help">选择场景后可自行修改。此端仅限问答和图片讲解，无设备控制权。</p><p>任务停止后无法撤回已提交的动作。交易及身份验证请本人操作。</p></details>
 </main>
-<script src="catalog.js"></script><script src="app.js"></script></body></html>
+<script src="catalog.js"></script><script src="commands.js"></script><script src="app.js"></script><script src="assist.js"></script></body></html>

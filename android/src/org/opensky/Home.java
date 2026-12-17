@@ -15,6 +15,7 @@ import java.util.*;
 public class Home extends Activity {
  WebView web;
  final Dictation dictation=new Dictation(this);
+ final Assistant assistant=new Assistant(this);
  static JSONObject apps,config;
  static String status="就绪",trace="";
  static java.lang.ref.WeakReference<Home> visible=new java.lang.ref.WeakReference<>(null);
@@ -73,8 +74,8 @@ public class Home extends Activity {
   web.addJavascriptInterface(new Bridge(),"Sky");setContentView(web);web.loadUrl("file:///android_asset/index.html");
  }
  protected void onResume(){super.onResume();visible=new java.lang.ref.WeakReference<>(this);refresh();}
- protected void onPause(){dictation.cancel();js("window.recordingState&&recordingState(false)");visible.clear();super.onPause();}
- protected void onDestroy(){web.destroy();super.onDestroy();}
+ protected void onPause(){assistant.speak("");dictation.cancel();js("window.recordingState&&recordingState(false)");visible.clear();super.onPause();}
+ protected void onDestroy(){assistant.close();web.destroy();super.onDestroy();}
  void js(String s){if(!isDestroyed())web.evaluateJavascript(s,null);}
  void refresh(){
 
@@ -110,6 +111,9 @@ public class Home extends Activity {
     try{
      JSONObject d=new JSONObject(payload);String op=d.getString("op");Pilot p=Pilot.live;
      switch(op){
+      case "assist":assistant.request(d);break;
+      case "cancelAssist":assistant.cancel();break;
+      case "readAssist":assistant.speak(d.optString("text"));break;
       case "media":
        if(p!=null&&p.active){update("请先停止当前任务");break;}
        startActivity(new Intent(Home.this,LocalPlayer.class));break;

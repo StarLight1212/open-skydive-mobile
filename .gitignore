@@ -10,3 +10,5 @@ __pycache__/
 *.idsig
 
 !docs/media/*.mp4
+dist/ListenWeb/
+dist/Practice.html

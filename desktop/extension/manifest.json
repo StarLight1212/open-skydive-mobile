@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "OpenSkyDive · 听网页",
+  "version": "0.6.0",
+  "description": "定位预约入口、朗读场次、按时间选择、回读表单。不会替你按提交。",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {"default_popup": "popup.html", "default_title": "听网页，自己选"},
+  "commands": {"_execute_action": {"suggested_key": {"default": "Alt+Shift+Y"}}}
+}

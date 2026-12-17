@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>练习预约 · 不会下单</title>
+<style>
+:root{color-scheme:light dark}body{max-width:32em;margin:3em auto;padding:0 1.2em;font:1.2rem/1.65 system-ui}h1{font-size:1.7em}
+label{display:block;margin:1em 0}input,select,button{display:block;width:100%;font:inherit;box-sizing:border-box;min-height:50px;padding:.35em;border-radius:.5em;border:1px solid GrayText}a{color:LinkText}*:focus-visible{outline:4px solid #4686ec;outline-offset:3px}
+</style>
+<h1>练习预约</h1><p>虚构场馆，所有输入只在本页。使用“听网页”读场次、选下午两点，再核对。</p>
+<a href="#booking">预约入口</a>
+<form id="booking" onsubmit="event.preventDefault();document.title='已触发提交'">
+<label>参观日期<input type="date" value="2099-06-20"></label>
+<label>人数<input type="number" value="2"></label>
+<label>场馆<select><option>练习馆东门</option></select></label>
+<label>预约场次<select id="times"><option>请选择</option><option disabled>09:00</option><option>10:00 已约满</option><option>13:00–14:00</option><option>14:00–16:00</option></select></label>
+<button type="submit">提交预约</button></form></html>

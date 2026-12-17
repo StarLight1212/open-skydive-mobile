@@ -1,6 +1,8 @@
 import {validateCatalog} from '../tools/catalog.mjs'
 import {available,transcribe} from './audio.mjs'
 import {decision} from './codex.mjs'
+import {investigate,outingRequest} from './outing.mjs'
+import {deskRelay} from './desk.mjs'
 import http from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomBytes,timingSafeEqual} from 'node:crypto'
@@ -8,7 +10,7 @@ import {pathToFileURL} from 'node:url'
 const catalog=JSON.parse(readFileSync(new URL('../uniapp/hybrid/html/catalog.json',import.meta.url)))
 const apps=Object.keys(catalog.apps)
 validateCatalog(catalog)
-const assets=new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/catalog.js','catalog.js']])
+const assets=new Map(['index.html','style.css','app.js','catalog.js','assist.js','commands.js'].map(name=>[name==='index.html'?'/':'/'+name,name]))
 const actions=['open','tap','search','scroll','back','ask','done','handoff']
 const schema={type:'object',additionalProperties:false,properties:{
  action:{type:'string',enum:actions},target:{type:'string'},say:{type:'string'},note:{type:'string'}
@@ -55,28 +57,41 @@ export async function plan(d,run,dual){
 }
 export function server(token,key,limit=50,engine='api',provider=null) {
  let count=0,busy=false
+ const desk=deskRelay()
  return http.createServer(async(req,res)=>{
  const send=(status,v)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(v))}
+ if(req.method==='GET'&&req.url==='/practice'){
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"})
+  return res.end(readFileSync(new URL('../tests/booking.html',import.meta.url)))
+ }
  if(req.method==='GET'&&assets.has(req.url)){
   res.writeHead(200,{'Content-Type':req.url==='/'?'text/html; charset=utf-8':req.url==='/style.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Frame-Options':'DENY','Cache-Control':'no-store'})
   return res.end(readFileSync(new URL('../uniapp/hybrid/html/'+assets.get(req.url),import.meta.url)))
  }
  if(req.url==='/health'&&req.method==='GET')return send(200,{localASR:available,configured:engine==='codex'?null:!!key,engine,remaining:limit-count,effort:'medium',model:'gpt-6.1-terra'})
- if(!['/step','/speech'].includes(req.url)||req.method!=='POST')return send(404,{error:'请求路径错误'})
+ const desktop=['/desk','/desk/poll','/desk/reply'].includes(req.url)
+ if((!desktop&&!['/step','/speech','/outing'].includes(req.url))||req.method!=='POST')return send(404,{error:'请求路径错误'})
  const auth=Buffer.from(req.headers.authorization||''),ok=Buffer.from('Bearer '+token)
  if(auth.length!==ok.length||!timingSafeEqual(auth,ok))return send(401,{error:'配对码不正确'})
- if(busy||(count>=limit&&req.url!=="/speech"))return send(429,{error:'网关忙或达到本次调用上限'})
- busy=true
+ if(!desktop&&(busy||(count>=limit&&req.url!=="/speech")))return send(429,{error:'网关忙或达到本次调用上限'})
+ if(!desktop)busy=true
  try{
  let bytes=0,parts=[]
- for await(const p of req){bytes+=p.length;if(bytes>1500000)throw Error('请求过大');parts.push(p)}
+ for await(const p of req){bytes+=p.length;if(bytes>(desktop?12000:1500000))throw Error('请求过大');parts.push(p)}
  if(req.url==='/speech')return send(200,await transcribe(Buffer.concat(parts)))
  const payload=Buffer.concat(parts).toString()
  const d=JSON.parse(payload)
  if(payload.includes(token)||JSON.stringify(d).includes(token))throw Error('检测到配对码，已在模型调用之前拦截。请新建任务。')
- const body=prepare(d)
+ if(desktop)return desk(req.url,d,res,send)
  const ctrl=new AbortController()
  res.once('close',()=>{if(!res.writableEnded)ctrl.abort()})
+ if(req.url==='/outing'){
+  const trip=outingRequest(d)
+  if(count+3>limit)return send(429,{error:'出行查询需要三次调用，当前额度不足'})
+  count+=3
+  return send(200,await investigate(trip,{key,engine,provider,signal:ctrl.signal}))
+ }
+ const body=prepare(d)
  const run=review=>{
   ctrl.signal.throwIfAborted()
   if(count>=limit)throw Error('本次上限不足以继续核验')
@@ -86,7 +101,7 @@ export function server(token,key,limit=50,engine='api',provider=null) {
  }
  send(200,await plan(d,run,d.dual===true))
  }catch(e){send(400,{error:e instanceof SyntaxError?'格式无效':e.message.slice(0,100)})}
- finally{busy=false}
+ finally{if(!desktop)busy=false}
  })
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

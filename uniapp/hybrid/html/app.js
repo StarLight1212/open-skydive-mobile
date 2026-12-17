@@ -7,6 +7,7 @@ function recordingState(v){
  el('voice').classList.toggle('rec',v)
  el('voice').setAttribute('aria-label',v?'结束录音':'语音输入')
  el('run').disabled=v
+ window.refreshAssist?.()
 }
 function localCommand(t){
  const word=t.trim().replace(/[。，！!、 ]/g,'').toLowerCase()
@@ -43,10 +44,11 @@ for(const k of ['menu','model','hint'])el(k).onclick=settings
 el('save').onclick=()=>{el('pair').open=false;window.scrollTo(0,0)}
 el('clear').onclick=()=>{
  if(active)return msg('请先停止当前任务。')
+ resetAssist()
  if(native)send('cancelVoice')
  abort?.abort();el('goal').value='';el('file').value='';el('status').hidden=true;el('goal').focus()
 }
-function dictated(t){el('goal').value=t;el('goal').style.height='auto';el('goal').style.height=Math.min(175,el('goal').scrollHeight+4)+'px';el('goal').focus();el('goal').scrollIntoView({block:'center'})}
+function dictated(t){el('goal').value=t;el('goal').dispatchEvent(new Event('input'));el('goal').style.height='auto';el('goal').style.height=Math.min(175,el('goal').scrollHeight+4)+'px';el('goal').focus();el('goal').scrollIntoView({block:'center'})}
 const titles=catalog.titles
 const names=['video','music','bag','meal','pin','video','bag','text','text','edit','text','text']
 let expanded=false
@@ -105,6 +107,7 @@ function syncState(s){
  el('hint').textContent=s.ready?'服务已连接 · Android':'无障碍服务未连接'
  el('run').setAttribute('aria-label',active?'补充指令':'开始任务');el('stop').hidden=!active;msg(s.status)
  for(let b of el('apps').children){b.dataset.here=s.installed.includes(b.textContent)?'yes':'no';b.disabled=b.dataset.here==='no'||active}listApps()
+ window.refreshAssist?.()
 }
 el('url').value=native?'http://10.0.2.2:8787':location.hostname==='127.0.0.1'?location.origin:'http://127.0.0.1:8787'
 if(native){
@@ -119,9 +122,11 @@ if(native){
  el('share').onclick=()=>send('share');el('settings').onclick=()=>send('settings');send('sync')
 }
 el('voice').onclick=()=>{
+ quietAssist()
  if(native&&(recording||el('asr').checked)){
- if(!recording&&(!el('consent').checked||!el('key').value)){settings();return msg('语音网关需要配对与授权')}
- return send('dictate',{url:el('url').value.trim().replace(/\/$/,''),key:el('key').value.trim(),consent:el('consent').checked})
+ const voiceConsent=assistMode==='daily'?el('consent').checked:el('asr').checked
+ if(!recording&&(!voiceConsent||!el('key').value)){settings();return msg('语音网关需要配对与授权')}
+ return send('dictate',{url:el('url').value.trim().replace(/\/$/,''),key:el('key').value.trim(),consent:voiceConsent})
  }
  if(native&&el('voice').title.startsWith('未检测')){el('goal').focus();return msg('当前设备未提供语音识别，请输入文字或使用键盘听写。')}
  if(native)return send('voice')
@@ -129,12 +134,13 @@ el('voice').onclick=()=>{
  if(!Speech)return msg('请使用系统键盘听写。')
  try{recognizer=new Speech();recognizer.lang='zh-CN';recognizer.onresult=e=>dictated(e.results[0][0].transcript);recognizer.onerror=()=>msg('请检查麦克风权限或使用键盘听写');recognizer.start();msg('正在听，请说话…')}catch{msg('请使用键盘听写')}
 }
-el('stop').onclick=()=>{if(native){send('cancelVoice');return send('stop')}abort?.abort();window.speechSynthesis?.cancel();msg('已停止等待')}
+el('stop').onclick=()=>{if(stopAssist())return;if(native){send('cancelVoice');return send('stop')}abort?.abort();window.speechSynthesis?.cancel();msg('已停止等待')}
 el('run').onclick=async()=>{
  const goal=el('goal').value.trim(),url=el('url').value.trim().replace(/\/$/,''),key=el('key').value.trim(),consent=el('consent').checked
  if((key.length>=12&&goal.includes(key))||/\b[a-f0-9]{20,32}\b/i.test(goal)||/sk-[A-Za-z0-9_-]{16,}/.test(goal)){
  el('goal').value='';return msg('任务中疑似包含密钥或配对码，已清空并阻止提交。')
  }
+ if(assistMode!=='daily')return runAssist(goal,url,key)
  if(!goal)return msg('请先输入任务')
  if(native&&localCommand(goal))return
  if(native&&active){el('goal').value='';return send('reply',{goal})}

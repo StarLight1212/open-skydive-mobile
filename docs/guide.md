@@ -1,4 +1,6 @@
-# OpenSkyDive Mobile 0.5
+# OpenSkyDive Mobile 0.6.0 Beta 1
+
+新功能见[少走路出行、电脑预约与焦点朗读](accessible-assistant.md)。以下无障碍服务授权仅用于原有的手机引导任务。此次 APK 使用本地测试签名，不保证可覆盖安装。
 
 在 Android 11 或更高版本上使用。Access 提供较大触控区，Research 额外记录每步请求时间、用量、系统受理事件。两个 APK 均从相同代码构建，安装后可离线使用系统文件选择器、本地播放和已配置应用的启动入口。
 
@@ -39,7 +41,7 @@ node gateway/server.mjs
 
 ```sh
 node tools/catalog.mjs --check
-node --test tests/check.mjs
+node --test tests/check.mjs tests/assist.mjs
 bash android/build.sh
 python3 tests/verify-package.py
 adb devices

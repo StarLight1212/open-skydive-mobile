@@ -56,3 +56,17 @@ textarea{resize:none}
 .rec{background:#bc2c20;color:white}
 
 #tools{display:flex;gap:10px;margin-top:16px}#tools button{background:var(--light);border-radius:14px;flex:1;padding:9px;font-size:.9em}
+.modes,.assistActions{display:flex;gap:6px;margin:15px 0;flex-wrap:wrap}
+.modes{padding:5px;background:var(--light);border-radius:19px}
+.modes button,.assistActions button{flex:1 1 auto;min-height:50px;padding:6px 9px;border-radius:14px;font-weight:600}
+.modes [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.assistActions button{background:var(--light);color:var(--blue)}
+#assist,#assistResult{overflow-wrap:anywhere;line-height:1.65}
+#assist input{min-width:0}#assist .check{font-size:1rem}
+#brief{font-weight:600;white-space:pre-line}
+#reports article{border-top:1px solid var(--stroke);padding:16px 0}
+#reports p{margin:8px 0}#reports summary{padding:12px 0;color:var(--blue)}
+#reports a{color:var(--blue)}#reports [data-state=conflict] h2{color:light-dark(#a51e12,#ffaca1)}
+#goal:focus-visible{outline:2px solid var(--blue);border-radius:8px}
+body.assisting .intro{margin:12px 0}body.assisting #signal,body.assisting #tools,body.assisting #scene,body.assisting #launch,body.assisting #lab,body.assisting #model,body.assisting #pic{display:none}
+body.assisting #plus{margin-right:auto}

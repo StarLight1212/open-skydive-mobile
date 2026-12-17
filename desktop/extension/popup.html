@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>听网页，自己选</title>
+<style>
+:root{color-scheme:light dark}body{font:18px/1.6 system-ui;width:340px;margin:18px}h1{font-size:23px;margin:0}
+button,input{font:inherit;padding:8px;border-radius:10px;border:1px solid GrayText;min-height:48px;box-sizing:border-box}
+input{width:100%;margin:6px 0}button{cursor:pointer;flex:auto}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #478af6;outline-offset:2px}
+div{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#result{overflow-wrap:anywhere;font-weight:600}p{margin:10px 0}summary{cursor:pointer;padding:10px 0}
+</style>
+<h1>听网页，自己选</h1>
+<p>先读场次，再用系统听写或键盘输入时间。只在可信页面使用，选择可能触发网站联动。</p>
+<div><button data-cmd="入口">找预约入口</button><button data-cmd="场次">读场次</button><button data-cmd="核对">核对</button></div>
+<form><label>语音或文字指令<input id="words" placeholder="选下午两点" autocomplete="off"></label><button>执行指令</button></form>
+<p role="status" aria-atomic="true" id="result">未读取页面。提交由你决定。</p>
+<div><button id="play">朗读结果</button><button id="stop">停止朗读</button></div>
+<details><summary>连接手机 · 可选</summary>
+<p>仅本次弹窗有效。允许持有配对码的手机读取本页预约信息和选择场次。关闭即断开。</p>
+<label>本机 8787 网关配对码<input id="token" type="password" autocomplete="off" maxlength="128"></label>
+<button id="link">允许手机连接</button><p role="status" id="network"></p></details>
+<script src="commands.js"></script><script src="page.js"></script><script src="popup.js"></script></html>

@@ -1,8 +1,34 @@
-# Open Skydive for Android · 开源安卓语音助手
+# OpenSkyDive Mobile · 给视障用户的手机与网页语音助手
 
-**说一句“打开微信”，手机打开应用，接下来由你操作。**
+**“读一下可选的场次。” → “选下午两点。” → “核对一下。” 最后是否提交，由你决定。**
 
-OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源 Android 智能体。用中文打开应用、核对下一步操作，随时叫停。提供 Access 和 Research 两款安卓测试版。
+**0.6.0 Beta 1** · [下载离线预约练习](dist/Practice.html?raw=true) · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
+
+不用在长网页里逐个找按钮。用手机说中文，或在电脑上用键盘操作。新版的电脑预约和出行查询都无需开启 Android 无障碍控制服务。
+
+## 这次更新，先试两件事
+
+### 1. 网页变了，助手会停下来让你重新听
+
+Chrome / Edge 扩展可以定位预约入口、跳过已标明售罄的场次。两个场次都从下午两点开始，它不会猜。读完后网页刷新、日期或人数变了，它会请你重新听，再选择。最后回读**日期、人数、地点和场次**，没读到的字段会明确告诉你。
+
+**免安装体验：** 保存[离线练习文件](dist/Practice.html?raw=true)，用浏览器打开，依次按「读场次」「选下午两点」「核对」。再读一次场次，把人数从 2 改为 3，试着再选。你会听到重新读取的提示。练习使用虚构表单，无需账号、扩展或 API 密钥。
+
+真实网页目前支持有标签的标准单选框和下拉框。助手不点击提交，但部分网站选中即保存，请先确认页面规则。手机与电脑之间的预约指令、回读只经过配对网关，不交给语言模型；系统听写可能联网。
+
+### 2. “那就周日去”，不用把外婆的需求再说一遍
+
+> 周六带外婆去看展，少走路，午饭就在附近吃。
+
+填好城市和场馆，核对日期后，三个智能体分头查：**场馆预约**看开放和放票规则，**地铁与步行**查电梯出口到无障碍入口的距离，**附近午餐**找平层或有电梯的餐馆。先报闭馆、检修等冲突，查不到就标「待核实」。改到周日，原来的步行和吃饭要求继续保留，三项重新查。
+
+出行查询需授权联网，每轮占用三次模型调用。网页线索不代表实时余票或电梯运行状态，不会代订。
+
+[电脑焦点朗读与完整配置](docs/accessible-assistant.md) · Windows / macOS 焦点朗读为实验功能。新版 APK 使用独立测试签名，可能无法覆盖旧版。
+
+## 安卓应用与演示
+
+OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源项目。
 
 **简体中文** · [English](README.md)　 · 　[快速上手](https://starlight1212.github.io/open-skydive-mobile/zh/) · [Access APK](dist/OpenSkyDive-Access.apk?raw=true)　 · 　[Research APK](dist/OpenSkyDive-Research.apk?raw=true)　 · 　[MIT](LICENSE)
 
@@ -38,7 +64,7 @@ OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源 Android 智能体
 
 ## 先试一件小事
 
-在 Android 11 或更高版本的设备上，选一个 0.5 测试版安装。
+在 Android 11 或更高版本的设备上，选一个 0.6.0 Beta 1 测试版安装。当前为独立测试签名，可能不能覆盖旧版本。请优先使用测试设备，勿为升级直接删除个人数据。
 
 | 版本 | 怎么选 |
 | --- | --- |
@@ -87,7 +113,8 @@ OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源 Android 智能体
 git clone https://github.com/StarLight1212/open-skydive-mobile.git
 cd open-skydive-mobile
 node tools/catalog.mjs --check
-node --test tests/check.mjs
+node --test tests/check.mjs tests/assist.mjs
+node tools/extension.mjs
 node gateway/server.mjs
 ```
 
