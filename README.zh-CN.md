@@ -2,7 +2,7 @@
 
 **“读一下可选的场次。” → “选下午两点。” → “核对一下。” 最后是否提交，由你决定。**
 
-**0.6.0 Beta 1** · [下载离线预约练习](dist/Practice.html?raw=true) · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
+**0.6.0 Beta 1** · [下载离线预约练习](dist/Practice.html?raw=true) · [在线体验，无需安装](https://starlight1212.github.io/open-skydive-mobile/practice/) · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
 
 不用在长网页里逐个找按钮。用手机说中文，或在电脑上用键盘操作。新版的电脑预约和出行查询都无需开启 Android 无障碍控制服务。
 

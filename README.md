@@ -2,7 +2,7 @@
 
 **“Read the available times.” → “Choose 2 PM.” → “Read it back.” You decide whether to submit.**
 
-**0.6.0 Beta 1 · 中文语音预约与无障碍出行** · [简体中文](README.zh-CN.md) · [Download offline practice](dist/Practice.html?raw=true) · [Android Access](dist/OpenSkyDive-Access.apk?raw=true) · [Setup guide (中文)](docs/accessible-assistant.md)
+**0.6.0 Beta 1 · 中文语音预约与无障碍出行** · [简体中文](README.zh-CN.md) · [Download offline practice](dist/Practice.html?raw=true) · [Try online](https://starlight1212.github.io/open-skydive-mobile/practice/) · [Android Access](dist/OpenSkyDive-Access.apk?raw=true) · [Setup guide (中文)](docs/accessible-assistant.md)
 
 OpenSkyDive is an independent, open-source assistant for blind and low-vision users. Use Mandarin on your phone or a keyboard on your computer. The new workflows do not require Android’s accessibility control service.
 
