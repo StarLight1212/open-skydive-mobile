@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://starlight1212.github.io/open-skydive-mobile/practice/"><meta name="description" content="免费体验 OpenSkyDive 中文无障碍网页预约。朗读可选场次、选择下午两点、核对日期人数和地点。虚构表单，不会下单。"><title>听场次，自己选 · OpenSkyDive 离线练习</title>
+<style>
+:root{color-scheme:light dark;--paper:#f4f6f5;--ink:#122e2c;--accent:#006657;--card:white;--line:#bdcec8}
+@media(prefers-color-scheme:dark){:root{--paper:#101d1d;--ink:#f5fffc;--accent:#96e3cb;--card:#192c2b;--line:#598681}}
+*{box-sizing:border-box}body{font:1.16rem/1.65 system-ui;margin:0 auto;max-width:39rem;padding:1.2rem;color:var(--ink);background:var(--paper)}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-weight:650;color:var(--accent)}h1{font-size:1.85em;margin:1em 0 .2em;line-height:1.3}h2{font-size:1.2em;margin:0 0 .6em}p{margin:.5em 0 1em}
+section,form{border:1px solid var(--line);border-radius:1.2em;padding:1.1em;background:var(--card);margin-block:1em}
+button,input,select{color:inherit;background:var(--card);font:inherit;min-height:54px;padding:.55em .7em;border:1px solid var(--line);border-radius:.7em;min-width:0;max-width:100%}
+button{cursor:pointer;flex:1 1 6em;font-weight:650}button:first-child{background:var(--accent);color:var(--card);border-color:var(--accent)}
+div{display:flex;flex-wrap:wrap;gap:.5em;margin:.65em 0}input,select{width:100%;margin-top:.2em}label{display:block;margin-top:.7em}
+*:focus-visible{outline:4px solid #e77d0a;outline-offset:3px}#output{border-inline-start:5px solid var(--accent);padding:.55em .8em;margin:1.1em 0;font-weight:600;overflow-wrap:anywhere}small{font-size:.9em}
+</style></head><body>
+<header><a style="color:inherit" href="../zh/">OpenSkyDive 使用说明</a><small>离线练习 · 不会下单</small></header>
+<h1>听场次，自己选</h1><p>用虚构的练习馆试一次预约。不用登录，也不用填写个人信息。</p>
+<section aria-label="预约助手"><div><button id="list">1. 读场次</button><button id="pick">2. 选下午两点</button><button id="check">3. 核对</button></div>
+<p id="output" role="status" aria-atomic="true">先按“读场次”。听到两个时间后，再做选择。</p>
+<div><button id="play">再听一遍</button><button id="stop">停止朗读</button><button id="mute" aria-pressed="true">自动朗读：开</button></div>
+<label>也可以用键盘或系统听写<input id="words" placeholder="例如：选下午一点" autocomplete="off"></label><div><button id="run">执行练习指令</button></div></section>
+<form id="booking" onsubmit="event.preventDefault();document.title='已触发提交'">
+<label>参观日期<input type="date" value="2099-06-20"></label>
+<label>人数<input type="number" value="2"></label>
+<label>场馆<select><option>练习馆东门</option></select></label>
+<label>预约场次<select id="times"><option>请选择</option><option disabled>09:00</option><option>10:00 已约满</option><option>13:00–14:00</option><option>14:00–16:00</option></select></label>
+</form>
+<p>可以尝试改动人数，再选一次时间。页面变化时，助手会要求重新读场次。使用系统读屏时可以关闭自动朗读。</p>
+<script>function deskCommand(text){
+ const words=text.replace(/[，。！!？?\s]/g,'').replace(/^请(?:帮我)?/,'')
+ if(/^(?:找|定位|找到|查找)?(?:一下)?预约入口$/.test(words))return '入口'
+ if(/^(?:(?:读|念|听|查看)(?:一下|一遍|出)?)?(?:可选的?|可预约的?)?(?:场次|时间段|时段)$/.test(words))return '场次'
+ if(/^(?:核对|回读|读一下|确认一下)(?:预约信息|预约|日期人数和地点|表单|当前选择)?$/.test(words))return '核对'
+ const match=words.match(/^选(?:择)?(上午|下午|中午|晚上)?(\d{1,2}|[一二两三四五六七八九十]{1,2})(?:[:：](\d\d)|[点时](半|整|\d{1,2}分?)?)$/)
+ if(!match)return null
+ const number=match[2].replace('两','二')
+ let hour=/^\d+$/.test(number)?Number(number):['零','一','二','三','四','五','六','七','八','九','十','十一','十二'].indexOf(number)
+ const minute=match[3]??(match[4]==='半'?30:parseInt(match[4])||0)
+ if(hour<0||hour>23||minute>59||(!match[1]&&!match[3]&&hour<=12)||match[1]&&(hour===0||hour>12))return null
+ if(match[1]==='上午'&&hour===12||match[1]==='中午'&&hour!==12)return null
+ if(['下午','晚上'].includes(match[1])&&hour<12)hour+=12
+ return '选'+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')
+}
+
+function outingDate(text,today,previous){
+ const match=[...text.matchAll(/(下周|下星期|本周|这周|周|星期)([一二三四五六日天])|今天|明天|后天/g)].pop()
+ if(!match)return ''
+ const base=previous&&['周','星期'].includes(match[1])?previous:today
+ const date=new Date(base+'T00:00:00Z')
+ let delta=['今天','明天','后天'].indexOf(match[0])
+ if(match[2]){
+  const day='一二三四五六日'.indexOf(match[2].replace('天','日'))
+  delta=day-(date.getUTCDay()+6)%7
+  if(match[1].startsWith('下')||delta<0&&base===today&&['周','星期'].includes(match[1]))delta+=7
+ }
+ date.setUTCDate(date.getUTCDate()+delta)
+ return date.toISOString().slice(0,10)
+}
+
+async function inspectBooking(command,session){
+ const clean=value=>String(value||'').replace(/\s+/g,' ').trim().slice(0,80)
+ const visible=node=>{
+  if(node.closest('[hidden],[inert],[aria-hidden="true"]')||!node.getClientRects().length)return false
+  const style=getComputedStyle(node)
+  return style.visibility==='visible'&&style.opacity!=='0'
+ }
+ const label=node=>{
+  const explicit=node.getAttribute('aria-label')||node.getAttribute('aria-labelledby')?.split(/\s+/).map(id=>document.getElementById(id)?.innerText).join(' ')
+  if(explicit)return clean(explicit)
+  const wrapper=node.labels?.[0]?.cloneNode(true)
+  wrapper?.querySelectorAll('select,input,textarea,button,script,style,[hidden],[aria-hidden=true]').forEach(child=>child.remove())
+  return clean(wrapper?.textContent||node.getAttribute('title'))
+ }
+ const safe=value=>!/(密码|手机|验证码|证件|身份证|银行卡|邮箱|姓名|电话|支付|下单|确认订单|提交|删除|登录|授权|\d{7}|@)/i.test(value)
+ const focus=node=>{node.scrollIntoView({block:'center'});node.focus({preventScroll:true})}
+ if(command==='入口'){
+  const entries=[...document.querySelectorAll('a[href],button,[role=button]')].filter(node=>{
+   const text=label(node)||clean(node.innerText)
+   return visible(node)&&safe(text)&&!node.matches(':disabled,[aria-disabled=true]')&&/^(?:立即预约|参观预约|在线预约|个人预约|预约参观|预约入口|预约购票|预约|门票预约|我要预约|预约服务|预约通道|前往预约)$/.test(text)
+  })
+  if(!entries.length)return '没找到明确标注的预约入口。请检查网页是否已加载，或使用读屏浏览链接。'
+  const selected=entries[0];focus(selected)
+  return `找到 ${entries.length} 个入口。${document.activeElement===selected?'已定位':'已滚动到'}第一个：${label(selected)||clean(selected.innerText)}。未点击，请关闭弹窗后核对。`
+ }
+ const time=text=>{
+  const match=text.match(/(?:^|[^\d])(?:上午|下午|晚上|中午)?\s*([01]?\d|2[0-3])[:：]([0-5]\d)(?!\d)/)
+  if(!match)return ''
+  if(/\b(?:am|pm)\b/i.test(text)||/上午\s*12[:：]/.test(text))return ''
+  let hour=Number(match[1]);if(/下午|晚上/.test(match[0])&&hour<12)hour+=12
+  return String(hour).padStart(2,'0')+':'+match[2]
+ }
+ const slots=[],fields={日期:[],人数:[],地点:[]}
+ const controls=document.querySelectorAll('select,input[type=radio],input[type=date],input[type=number],input[type=text],input:not([type])')
+ for(const node of controls){
+  if(!visible(node))continue
+  const name=label(node),context=clean(node.closest('fieldset')?.querySelector('legend')?.innerText)
+  if(!safe(name+context)||node.autocomplete&&/password|tel|cc-|one-time-code|email|name|address/.test(node.autocomplete))continue
+  if(node.type==='radio'||node.type==='select-one'){
+   for(const item of node.options||[node]){
+    const text=node===item?name:clean(item.label)
+    const start=time(text)
+    if(!start||!safe(text)||item.hidden||!/(?:场次|时段|时间|入场|参观|预约|出发|班次|场馆)/.test(name+context+text))continue
+    const blocked=node.matches(':disabled,[aria-disabled=true],[readonly]')||item.matches(':disabled,[aria-disabled=true]')||item.closest('optgroup:disabled,[aria-disabled=true]')||/售罄|约满|已满|不可|停售|无票|停用|已结束|已过期|暂停|候补|已售完|未开放|(?:余票|剩余|余量|余)\s*[:：]?\s*0(?!\d)/.test(text)
+    slots.push({node,item,start,text,blocked:!!blocked,selected:!!(item.selected||item.checked)})
+   }
+  }
+  if(node.type==='radio'&&!node.checked)continue
+  if(!['date','number','radio','select-one','text'].includes(node.type)||node.type!=='date'&&!/日期|哪一天|人数|票数|数量|地点|场馆|展馆|场地|地址|馆区|分馆/.test(name))continue
+  const value=clean(node.type==='select-one'?node.selectedOptions[0]?.label:node.type==='radio'?name:node.value)
+  if(!value||!safe(value)||/请选择/.test(value))continue
+  if((node.type==='date'||/日期|哪一天/.test(name))&&/^\d{4}[-年/]\d{1,2}[-月/]\d{1,2}日?$/.test(value))fields.日期.push(value)
+  if(/人数|票数|数量/.test(name)&&/^\d{1,3}\s*(人|位|张)?$/.test(value))fields.人数.push(value)
+  if(/^(?:预约|参观|入场|活动)?(?:地点|场馆|展馆|场地|地址|馆区|分馆)\s*[:：*]?$/.test(name)&&value.length<=40)fields.地点.push(value)
+ }
+ if(command==='核对'){
+  fields.场次=slots.filter(slot=>slot.selected).map(slot=>slot.text+(slot.blocked?'，当前不可选':''))
+  return Object.entries(fields).map(([key,values])=>key+'：'+(values.length>1?'多项，请本人核实':values[0]||'未读到')).join('。')+'。请核对后自行决定是否提交。'
+ }
+ const available=slots.filter(slot=>!slot.blocked)
+ const signature=JSON.stringify([fields,slots.map(slot=>[slot.text,slot.item.value,slot.blocked,slot.selected])])
+ if(command==='场次'){
+  globalThis.skyRead={session,signature,items:slots.map(slot=>slot.item),until:Date.now()+120000,href:location.href}
+  if(!available.length)return slots.length?'已识别的场次都不可选。':'没有读到带时间的标准场次控件。请展开表单或使用系统读屏。'
+  return `可选 ${available.length} 场。`+available.slice(0,15).map(slot=>slot.text+(slot.selected?'，已选':'')).join('；')+(available.length>15?'。只读前十五场。':'。')+(slots.length>available.length?`已排除 ${slots.length-available.length} 个不可选场次。`:'')
+ }
+ if(!/^选(?:[01]\d|2[0-3]):[0-5]\d$/.test(command))return '不支持该操作。'
+ const previous=globalThis.skyRead
+ if(!previous||previous.session!==session||Date.now()>previous.until||location.href!==previous.href||previous.signature!==signature||slots.some((slot,index)=>slot.item!==previous.items[index]))return '尚未读过或网页已变化，请重新读场次再选。'
+ const matches=available.slice(0,15).filter(slot=>slot.start===command.slice(1))
+ if(matches.length!==1)return matches.length?'有多个同时间场次，未选择。请在网页上核对。':'已读的可选场次中没有这个开始时间，未选择。'
+ const {node,item,text,selected}=matches[0]
+ if(selected)return '当前已选 '+text+'。请核对预约信息。'
+ globalThis.skyRead=null
+ if(node.hasAttribute('onchange')||node.hasAttribute('oninput')||node.form?.hasAttribute('onchange'))return '网页包含联动操作，请本人选择。'
+ if(node===item)node.checked=true
+ else node.selectedIndex=item.index
+ node.dispatchEvent(new Event('input',{bubbles:true}))
+ node.dispatchEvent(new Event('change',{bubbles:true}))
+ await new Promise(resolve=>setTimeout(resolve,180))
+ if(!item.isConnected||!(item.selected||item.checked)||(node===item?label(node):clean(item.label))!==text)return '网页没有保持选择或已刷新，请重新核对。'
+ return '控件当前选中 '+text+'。请再核对日期、人数和地点。助手未点击提交。'
+}
+
+const element=id=>document.getElementById(id)
+let auto=true,working=false
+function stopReading(){window.speechSynthesis?.cancel()}
+function speakResult(){
+ stopReading()
+ if(!window.speechSynthesis)return
+ const message=new SpeechSynthesisUtterance(element('output').textContent)
+ message.lang='zh-CN';speechSynthesis.speak(message)
+}
+async function operate(command){
+ if(working)return
+ working=true;stopReading()
+ try{
+  const line=command?await inspectBooking(command):'没听清具体时间。请试试选下午两点。练习不支持提交。'
+  element('output').textContent=line
+  if(auto)speakResult()
+ }finally{working=false}
+}
+element('booking').insertAdjacentHTML('afterbegin','<h2>练习馆预约表</h2>')
+element('list').onclick=()=>operate('场次')
+element('pick').onclick=()=>operate('选14:00')
+element('check').onclick=()=>operate('核对')
+element('play').onclick=speakResult;element('stop').onclick=stopReading
+element('mute').onclick=()=>{
+ auto=!auto;stopReading();element('mute').textContent='自动朗读：'+(auto?'开':'关');element('mute').setAttribute('aria-pressed',String(auto))
+}
+element('run').onclick=()=>operate(deskCommand(element('words').value))
+element('words').onkeydown=event=>{if(event.key==='Enter'&&!event.isComposing)element('run').click()}
+window.onpagehide=stopReading
+</script></body></html>
