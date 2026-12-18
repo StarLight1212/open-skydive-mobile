@@ -70,3 +70,10 @@ textarea{resize:none}
 #goal:focus-visible{outline:2px solid var(--blue);border-radius:8px}
 body.assisting .intro{margin:12px 0}body.assisting #signal,body.assisting #tools,body.assisting #scene,body.assisting #launch,body.assisting #lab,body.assisting #model,body.assisting #pic{display:none}
 body.assisting #plus{margin-right:auto}
+.phone .intro{margin:8px 0}.phone #signal,.assisting #quick{display:none}
+#quick div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#quick button{min-height:60px;border-radius:16px;font-size:1.2rem;font-weight:600}
+#quick button:not(.primary){background:var(--light);border:1px solid var(--stroke)}
+#quick p{color:var(--mid);margin:10px 0;font-size:1rem}
+.phone #voice,.phone #run{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;width:auto;height:auto;border-radius:16px;min-height:52px}
+.phone #voice{border:2px solid var(--blue)}

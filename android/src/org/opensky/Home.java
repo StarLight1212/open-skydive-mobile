@@ -84,7 +84,8 @@ public class Home extends Activity {
    o.put("research",research(this));o.put("ready",Pilot.live!=null);
    o.put("active",Pilot.live!=null&&Pilot.live.active);
    o.put("speaks",Pilot.live!=null&&Pilot.live.speakingReady);
-   o.put("audio",SpeechRecognizer.isRecognitionAvailable(this));
+   o.put("audio",Pilot.speechIntent().resolveActivity(getPackageManager())!=null);
+   o.put("emulator",Build.FINGERPRINT.contains("generic")||Build.MODEL.contains("sdk_gphone"));
    JSONArray installed=new JSONArray();
    for(Iterator<String> it=apps.keys();it.hasNext();){String k=it.next();if(launch(this,k)!=null)installed.put(k);}
    o.put("installed",installed);
@@ -97,12 +98,19 @@ public class Home extends Activity {
   }
   try{startActivityForResult(Pilot.speechIntent(),11);}catch(Exception e){update("未安装语音识别服务，请使用键盘输入");}
  }
- public void onRequestPermissionsResult(int code,String[] p,int[] r){if(r.length>0&&r[0]==0){if(code==5)voice();else if(code==6)Home.update("麦克风已授权，请再点一次开始录音");}}
+ public void onRequestPermissionsResult(int code,String[] p,int[] r){
+  if(r.length==0||r[0]!=PackageManager.PERMISSION_GRANTED){update("麦克风未授权，仍可输入文字或使用首页按钮");return;}
+  if(code==5)voice();else if(code==6)update("麦克风已授权，请再点一次开始录音");
+ }
+ void announce(String result){
+  update(result);
+  if(!getSystemService(android.view.accessibility.AccessibilityManager.class).isTouchExplorationEnabled())assistant.speak(result);
+ }
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
   if(code==11&&result==RESULT_OK&&data!=null){
    ArrayList<String> words=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-   if(words!=null&&!words.isEmpty())js("dictated("+JSONObject.quote(words.get(0))+")");
+   if(words!=null&&!words.isEmpty())js("voiceResult("+JSONObject.quote(words.get(0))+")");
   }
  }
  final class Bridge{
@@ -111,6 +119,14 @@ public class Home extends Activity {
     try{
      JSONObject d=new JSONObject(payload);String op=d.getString("op");Pilot p=Pilot.live;
      switch(op){
+      case "clock":announce(new java.text.SimpleDateFormat("M月d日 EEEE HH点mm分",Locale.CHINA).format(new Date()));break;
+      case "battery":
+       BatteryManager battery=getSystemService(BatteryManager.class);
+       int percent=battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+       announce(percent<0||percent>100?"无法读取电量":"剩余电量 "+percent+"%"+(battery.isCharging()?"，正在充电":""));break;
+      case "reader":
+       if(p!=null&&p.active){update("请先停止当前任务");break;}
+       startActivity(new Intent(Home.this,TextReader.class).putExtra(Intent.EXTRA_TEXT,d.optString("text")));break;
       case "assist":assistant.request(d);break;
       case "cancelAssist":assistant.cancel();break;
       case "readAssist":assistant.speak(d.optString("text"));break;

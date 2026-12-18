@@ -12,15 +12,18 @@ final class Assistant {
  private volatile HttpURLConnection current;
  private TextToSpeech reader;
  private String pendingText;
- private boolean ready;
+ private boolean ready,initializing;
 
  Assistant(Home home){this.home=home;}
 
  void speak(String text){
   if(text.isEmpty()){pendingText=null;if(reader!=null)reader.stop();return;}
+  if(initializing){pendingText=text;return;}
   if(reader==null){
+   initializing=true;
    pendingText=text;
    reader=new TextToSpeech(home,status->home.runOnUiThread(()->{
+    initializing=false;
     if(reader==null)return;
     ready=status==TextToSpeech.SUCCESS&&reader.setLanguage(Locale.SIMPLIFIED_CHINESE)>=0;
     if(pendingText!=null)speak(pendingText);

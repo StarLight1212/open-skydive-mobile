@@ -2,11 +2,17 @@
 
 **“读一下可选的场次。” → “选下午两点。” → “核对一下。” 最后是否提交，由你决定。**
 
-**0.6.0 Beta 1** · [下载离线预约练习](dist/Practice.html?raw=true) · [在线体验，无需安装](https://starlight1212.github.io/open-skydive-mobile/practice/) · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
+**0.7.0 Beta 1** · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [下载离线预约练习](dist/Practice.html?raw=true) · [在线体验，无需安装](https://starlight1212.github.io/open-skydive-mobile/practice/) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
+
+## 0.7 新增：不连电脑，装好就能试
+
+先点「现在几点」或「剩余电量」。也可点「说话」问“现在几点了？”或“手机电量还剩多少？”。没有语音识别服务也能用按钮。开启触摸探索时，首页将结果交给读屏软件播报。
+
+从短信或备忘录选中文字，分享给「用 SkyDive Access 朗读」，再点「开始朗读」。可暂停、按段回听、调速；离开页面即停。没有分享选项时，打开首页「朗读文字」粘贴即可。只分享网址不会抓取正文。朗读使用系统中文语音引擎，是否联网取决于引擎。
 
 不用在长网页里逐个找按钮。用手机说中文，或在电脑上用键盘操作。新版的电脑预约和出行查询都无需开启 Android 无障碍控制服务。
 
-## 这次更新，先试两件事
+## 需要配对的两项进阶功能
 
 ### 1. 网页变了，助手会停下来让你重新听
 
@@ -64,7 +70,7 @@ OpenSkyDive Mobile 是受 OpenAI Skydive 启发的独立开源项目。
 
 ## 先试一件小事
 
-在 Android 11 或更高版本的设备上，选一个 0.6.0 Beta 1 测试版安装。当前为独立测试签名，可能不能覆盖旧版本。请优先使用测试设备，勿为升级直接删除个人数据。
+在 Android 11 或更高版本的设备上，选一个 0.7.0 Beta 1 测试版安装。当前为独立测试签名，可能不能覆盖旧版本。请优先使用测试设备，勿为升级直接删除个人数据。
 
 | 版本 | 怎么选 |
 | --- | --- |

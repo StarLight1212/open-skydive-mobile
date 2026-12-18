@@ -4,15 +4,32 @@ const msg=t=>{el('status').hidden=!t||['就绪','尚未连接设备'].includes(t
 let active=false,abort,recognizer,recording=false
 function recordingState(v){
  recording=v
+ if(native)el('quick').hidden=active||recording
  el('voice').classList.toggle('rec',v)
  el('voice').setAttribute('aria-label',v?'结束录音':'语音输入')
  el('run').disabled=v
  window.refreshAssist?.()
 }
+function quickCommand(text){
+ const phrase=text.trim().replace(/[？?。！!\s]+$/,'').replace(/^(请|麻烦)?(帮我|给我)?/,'')
+ if(/^(现在)?(几点了?|几点钟了?|时间|报时|今天几号|今天星期几)$/.test(phrase))send('clock')
+ else if(/^(查一下|查看|手机|剩余)?电量(还剩多少|多少|还有多少)?$|^还剩多少电$/.test(phrase))send('battery')
+ else if(/^(打开)?(文字朗读|朗读文字|朗读器)$/.test(phrase))send('reader',{text:''})
+ else if(phrase==='停止朗读')send('readAssist',{text:''})
+ else return false
+ return true
+}
+function voiceResult(text){
+ if(!active&&assistMode==='daily'&&quickCommand(text))return
+ dictated(text)
+}
 function localCommand(t){
  const word=t.trim().replace(/[。，！!、 ]/g,'').toLowerCase()
  if(active&&['停止','停一下','停止任务','取消任务'].includes(word)){send('stop');return true}
  if(active)return false
+ if(quickCommand(t))return true
+ const reading=t.match(/^(?:请)?(?:帮我)?(?:朗读|读一下)[：: ]*([\s\S]+)/)
+ if(reading){send('reader',{text:reading[1]});return true}
  const prefix=word.match(/^(请|麻烦)?(帮我|给我)?(打开|启动|进入)/)
  if(/^(播放本地视频|打开播放器|播放本地音乐|本地播放)$/.test(word)){send('media');return true}
  if(!prefix)return false
@@ -100,17 +117,27 @@ function syncState(s){
  el('title').textContent=active?'任务进行中':s.research?'新建实验':'今天想做什么？'
  stats(s.trace||'')
  el('checks').hidden=false
- el('checks').textContent=[s.ready?'服务已连接':'服务待启用',s.audio?'支持语音输入':'请使用键盘输入',s.speaks?'中文朗读就绪':'中文朗读未就绪',s.installed.length+' 个可启动应用'].join(' · ')
+ el('quick').hidden=active||recording
+ if(s.emulator&&!el('url').dataset.edited)el('url').value='http://10.0.2.2:8787'
+ el('checks').textContent=[s.ready?'引导服务已连接':'仅跨应用引导需要授权',s.audio?'支持语音输入':'请使用键盘输入',s.installed.length+' 个可启动应用'].join(' · ')
  el('voice').title=s.audio?'语音输入':'未检测到语音服务，点按使用键盘'
  document.body.classList.toggle('access',!s.research);el('variant').textContent=s.research?'RESEARCH':'ACCESS'
  el('lab').hidden=!s.research;el('trace').textContent=s.trace||'尚无记录';el('share').disabled=!s.trace
- el('hint').textContent=s.ready?'服务已连接 · Android':'无障碍服务未连接'
+ el('hint').textContent=s.ready?'引导服务已连接 · 设置':'连接电脑与进阶设置'
  el('run').setAttribute('aria-label',active?'补充指令':'开始任务');el('stop').hidden=!active;msg(s.status)
  for(let b of el('apps').children){b.dataset.here=s.installed.includes(b.textContent)?'yes':'no';b.disabled=b.dataset.here==='no'||active}listApps()
  window.refreshAssist?.()
 }
-el('url').value=native?'http://10.0.2.2:8787':location.hostname==='127.0.0.1'?location.origin:'http://127.0.0.1:8787'
+el('url').value=!native&&location.hostname==='127.0.0.1'?location.origin:'http://127.0.0.1:8787'
+el('url').oninput=()=>el('url').dataset.edited='true'
 if(native){
+ document.body.classList.add('phone')
+ el('model').hidden=true
+ el('voice').append('说话');el('run').append('执行')
+ el('scene').querySelector('h2').textContent='进阶任务 · 需配对'
+ el('reader').onclick=()=>send('reader',{text:el('goal').value.trim()})
+ for(const action of ['clock','battery'])el(action).onclick=()=>send(action)
+ el('silence').onclick=()=>send('readAssist',{text:''})
  el('tools').hidden=false
  el('localFile').onclick=()=>send('media')
  el('newEvent').onclick=()=>{const title=el('goal').value.trim();if(!title){msg('请在输入框写下日程标题');return}send('calendar',{title})}
