@@ -4,6 +4,12 @@
 
 **0.7.0 Beta 1** · [下载安卓无障碍版](dist/OpenSkyDive-Access.apk?raw=true) · [下载离线预约练习](dist/Practice.html?raw=true) · [在线体验，无需安装](https://starlight1212.github.io/open-skydive-mobile/practice/) · [安装扩展与手机配对](docs/accessible-assistant.md) · [English](README.md)
 
+[![预约练习：从两人改为三人，旧场次失效，重新读取后选下午两点，最后核对但不提交。](docs/media/booking.gif)](docs/media/booking.mp4?raw=true)
+
+**[观看 25 秒有声演示](docs/media/booking.mp4?raw=true)** · [亲自试试](https://starlight1212.github.io/open-skydive-mobile/practice/)
+
+画面来自实际运行的虚构预约练习页，配英文字幕与合成旁白。先读场次，把人数从两人改成三人，再选下午两点。助手会先要求重读，而不是继续使用旧结果。重新选好后，核对日期、人数、入口和时段，助手不会点击提交。
+
 ## 0.7 新增：不连电脑，装好就能试
 
 先点「现在几点」或「剩余电量」。也可点「说话」问“现在几点了？”或“手机电量还剩多少？”。没有语音识别服务也能用按钮。开启触摸探索时，首页将结果交给读屏软件播报。
